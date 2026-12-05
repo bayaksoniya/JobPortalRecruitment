@@ -1,64 +1,60 @@
 import express from "express";
-import studentsRoutes from "./src/routes/studentsRoutes.js";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import "dotenv/config";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
-import { ensureDatabase, testConnection } from "./src/config/db.js";
 import { initDb } from "./src/config/initDb.js";
-import cookieParser from "cookie-parser";
-import authRoutes from "./src/routes/authRoutes.js"
-
+import authRoutes from "./src/routes/authRoutes.js";
+import categoriesRoutes from "./src/routes/categoriesRoutes.js";
+import jobsRoutes from "./src/routes/jobsRoutes.js";
+import applicationsRoutes from "./src/routes/applicationsRoutes.js";
+import adminRoutes from "./src/routes/adminRoutes.js";
 
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 
+app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
 
-app.use((req,res,next)=>{
-    console.log(`${req.method}${req.url}`);
-    next();
-});
-
-
-
 app.get("/", (req, res) => {
-    res.send("Backend says hello to you!");
+  res.send("CareerConnect backend says hello to you!");
 });
 
 app.get("/api/health", (req, res) => {
-    res.json({
-        status: "ok",
-        message: "The server is healthy",
-    });
+  res.json({
+    status: "ok",
+    message: "The server is healthy",
+  });
 });
 
 app.get("/api/about", (req, res) => {
-    res.json({
-        project: "class",
-        version: "v1.2.1",
-    });
+  res.json({
+    project: "CareerConnect - Job Portal and Recruitment Management System",
+    version: "sprint-1",
+  });
 });
 
-app.use("/api/students", studentsRoutes);
-app.use("/api/auth",authRoutes)
+app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoriesRoutes);
+app.use("/api/jobs", jobsRoutes);
+app.use("/api/applications", applicationsRoutes);
+app.use("/api/admin", adminRoutes);
 app.use(notFound);
-app.use(errorHandler);`11`
-
-// app.listen(PORT, () => {
-//     console.log(`server is running on ${PORT}`);
-// });
+app.use(errorHandler);
 
 async function start() {
-    try{
-        await initDb();
-        app.listen(PORT,()=>{
-            console.log(`Server started at ${PORT}`)
-        });
-    } catch(error){
-        console.error("Could not start the server:",error.message);
-        process.exit();
-    }
+  try {
+    await initDb();
+    app.listen(PORT, () => {
+      console.log(`Server started at ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Could not start the server:", error.message);
+    process.exit(1);
+  }
 }
-start()
+start();
