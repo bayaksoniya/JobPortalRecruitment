@@ -5,12 +5,11 @@ import Input from "../Components/ui/Input";
 import PasswordInput from "../Components/ui/Passwordinput";
 import Button from "../Components/ui/Button";
 import { useAuth, roleHome } from "../context/AuthContext";
-import { useData } from "../context/DataContext";
+import Alert from "../Components/ui/Alert";
 import { validateRegister } from "../utils/validators";
 
 export default function Register() {
-  const { login } = useAuth();
-  const { users, addUser } = useData();
+  const { register } = useAuth();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -19,40 +18,45 @@ export default function Register() {
     phone: "",
     password: "",
     confirmPassword: "",
-    role: "seeker",
+    role: "job_seeker",
     terms: false,
   });
   const [errors, setErrors] = useState({});
+  const [alert, setAlert] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const nextErrors = validateRegister(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const exists = users.some(
-      (user) => user.email.toLowerCase() === form.email.trim().toLowerCase()
-    );
-    if (exists) {
-      setErrors({ email: "An account with this email already exists." });
-      return;
+    setSubmitting(true);
+    setAlert("");
+    try {
+      await register({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        password: form.password,
+        confirmPassword: form.confirmPassword,
+        role: form.role,
+      });
+      navigate(roleHome(), { replace: true });
+    } catch (error) {
+      if (error.status === 409) {
+        setErrors({ email: error.message });
+      } else {
+        setAlert(error.message);
+      }
+    } finally {
+      setSubmitting(false);
     }
-
-    const created = addUser({
-      name: form.name.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      password: form.password,
-      role: form.role,
-    });
-    const { password, ...safeUser } = created;
-    login(safeUser);
-    navigate(roleHome(safeUser.role), { replace: true });
   }
 
   return (
@@ -69,6 +73,7 @@ export default function Register() {
       }
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        <Alert type="error">{alert}</Alert>
         <Input
           id="name"
           name="name"
@@ -130,7 +135,7 @@ export default function Register() {
           onChange={handleChange}
           error={errors.role}
         >
-          <option value="seeker">Job seeker</option>
+          <option value="job_seeker">Job seeker</option>
           <option value="employer">Employer</option>
         </Input>
         <div>
@@ -150,9 +155,10 @@ export default function Register() {
         </div>
         <Button
           type="submit"
+          disabled={submitting}
           className="mt-1 w-full bg-blue-600 text-white hover:bg-blue-700"
         >
-          Register
+          {submitting ? "Creating account..." : "Register"}
         </Button>
       </form>
     </AuthCard>

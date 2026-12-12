@@ -24,7 +24,7 @@ export function validateRegister({
 }) {
   const errors = {};
 
-  if (!name.trim()) errors.name = "Name is required.";
+  if (name.trim().length < 2) errors.name = "Name must be at least 2 characters.";
 
   if (!email.trim()) {
     errors.email = "Email is required.";
@@ -32,8 +32,8 @@ export function validateRegister({
     errors.email = "Enter a valid email address.";
   }
 
-  if (phone && !/^[+\d\s()-]{7,20}$/.test(phone.trim())) {
-    errors.phone = "Enter a valid phone number.";
+  if (!/^9[78]\d{8}$/.test(phone.trim())) {
+    errors.phone = "Enter a valid Nepali mobile number (98XXXXXXXX).";
   }
 
   if (password.length < 8) {

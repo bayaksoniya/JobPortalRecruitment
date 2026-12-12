@@ -6,17 +6,15 @@ import PasswordInput from "../Components/ui/Passwordinput";
 import Button from "../Components/ui/Button";
 import Alert from "../Components/ui/Alert";
 import { useAuth, roleHome } from "../context/AuthContext";
-import { useData } from "../context/DataContext";
 import { validateLogin } from "../utils/validators";
 
 export default function Login() {
   const { login } = useAuth();
-  const { users } = useData();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [form, setForm] = useState({ email: "", password: "", role: "seeker" });
-  const [remember, setRemember] = useState(false);
+  const [form, setForm] = useState({ email: "", password: "", role: "job_seeker" });
+  const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
   const [alert, setAlert] = useState({ type: "error", message: "" });
 
@@ -24,34 +22,26 @@ export default function Login() {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const nextErrors = validateLogin(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const match = users.find(
-      (user) =>
-        user.email.toLowerCase() === form.email.trim().toLowerCase() &&
-        user.password === form.password &&
-        user.role === form.role
-    );
-
-    if (!match) {
-      setAlert({ type: "error", message: "Invalid email, password or role." });
-      return;
-    }
-    if (match.status === "Flagged") {
-      setAlert({
-        type: "error",
-        message: "This account is flagged. Please contact the admin.",
+    setSubmitting(true);
+    setAlert({ type: "error", message: "" });
+    try {
+      await login({
+        email: form.email.trim(),
+        password: form.password,
+        role: form.role,
       });
-      return;
+      navigate(location.state?.from || roleHome(), { replace: true });
+    } catch (error) {
+      setAlert({ type: "error", message: error.message });
+    } finally {
+      setSubmitting(false);
     }
-
-    const { password, ...safeUser } = match;
-    login(safeUser, remember);
-    navigate(location.state?.from || roleHome(safeUser.role), { replace: true });
   }
 
   return (
@@ -104,26 +94,17 @@ export default function Login() {
           error={errors.role}
           compact
         >
-          <option value="seeker">Job seeker</option>
+          <option value="job_seeker">Job seeker</option>
           <option value="employer">Employer</option>
           <option value="admin">Admin</option>
         </Input>
-        <div className="flex items-center justify-between text-[11px]">
-          <label className="flex items-center gap-1.5 text-slate-600">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={() => setRemember(!remember)}
-              className="h-3.5 w-3.5 accent-blue-600"
-            />
-            Remember me
-          </label>
+        <div className="text-right text-[11px]">
           <Link to="/forgot-password" className="font-semibold text-blue-600">
             Forgot password?
           </Link>
         </div>
-        <Button type="submit" className="!min-h-0 !h-8 !rounded-md !text-[11px] w-full bg-blue-600 hover:bg-blue-700">
-          Log in
+        <Button type="submit" disabled={submitting} className="!min-h-0 !h-8 !rounded-md !text-[11px] w-full bg-blue-600 hover:bg-blue-700">
+          {submitting ? "Logging in..." : "Log in"}
         </Button>
       </form>
     </AuthCard>
