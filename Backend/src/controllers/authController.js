@@ -1,0 +1,72 @@
+import bcrypt from "bcryptjs";
+import { AppError } from "../utils/AppError.js";
+import { validateRegister, validateLogin } from "../utils/validator.js";
+import {
+  signToken,
+  COOKIE_NAME,
+  cookieOptions,
+  clearCookieOptions,
+} from "../utils/token.js";
+import { createAccount, findByEmail } from "../models/userModel.js";
+import { findCompanyByUserId } from "../models/companyModel.js";
+
+export async function register(req, res) {
+  const error = validateRegister(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+  const name = req.body.name.trim();
+  const email = req.body.email.trim().toLowerCase();
+  const phone = req.body.phone.trim();
+  const role = req.body.role ?? "job_seeker";
+  const existing = await findByEmail(email);
+  if (existing) {
+    throw new AppError("Email already registered", 409);
+  }
+  const passwordHash = await bcrypt.hash(req.body.password, 10);
+  const user = await createAccount({ name, email, phone, passwordHash, role });
+  res.status(201).json({ message: "Registered successfully", user });
+}
+
+export async function login(req, res) {
+  const error = validateLogin(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+  const email = req.body.email.trim().toLowerCase();
+  const user = await findByEmail(email);
+  const passwordMatches = user
+    ? await bcrypt.compare(req.body.password, user.password_hash)
+    : false;
+  const roleMatches = !req.body.role || (user && user.role === req.body.role);
+  if (!user || !passwordMatches || !roleMatches) {
+    throw new AppError("Invalid email or password", 401);
+  }
+  if (user.status === "flagged") {
+    throw new AppError("Your account has been flagged. Contact the admin", 403);
+  }
+  const token = signToken(user.id);
+  res.cookie(COOKIE_NAME, token, cookieOptions);
+  res.json({
+    message: "Logged in successfully",
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  });
+}
+
+export function logout(req, res) {
+  res.clearCookie(COOKIE_NAME, clearCookieOptions);
+  res.json({ message: "Logged out successfully" });
+}
+
+export async function me(req, res) {
+  const user = { ...req.user };
+  if (user.role === "employer") {
+    user.company = await findCompanyByUserId(user.id);
+  }
+  res.json({ user });
+}

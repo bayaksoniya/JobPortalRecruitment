@@ -1,0 +1,24 @@
+{
+  "name": "careerconnect-backend",
+  "version": "1.0.0",
+  "description": "CareerConnect - Job Portal and Recruitment Management System (Sprint 1)",
+  "license": "ISC",
+  "author": "Soniya Bayak",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "users": "node src/scripts/showUsers.js",
+    "reset": "node src/scripts/resetUsers.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  }
+}
