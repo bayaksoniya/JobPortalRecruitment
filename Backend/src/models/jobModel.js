@@ -64,6 +64,11 @@ export async function searchJobs({ q, location, category, type }) {
   return result.rows;
 }
 
+export async function listAllJobs() {
+  const result = await pool.query(`${JOB_SELECT} ORDER BY j.created_at DESC`);
+  return result.rows;
+}
+
 export async function findJobById(id) {
   const result = await pool.query(`${JOB_SELECT} WHERE j.id = $1`, [id]);
   return result.rows[0];
