@@ -5,7 +5,7 @@ export default function FeatureCard({ number, title, description }) {
     <Card>
       <div
         className="flex h-10 w-10 items-center justify-center rounded-lg
-bg-brand-100 font-bold text-brand-700"
+bg-blue-100 font-bold text-blue-700"
       >
         {number}
       </div>
