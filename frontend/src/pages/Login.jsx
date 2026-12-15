@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import AuthCard from "../Components/Auth/AuthCard";
-import Input from "../Components/ui/Input";
-import PasswordInput from "../Components/ui/Passwordinput";
-import Button from "../Components/ui/Button";
-import Alert from "../Components/ui/Alert";
-import { useAuth, roleHome } from "../context/AuthContext";
+import AuthCard from "../components/auth/AuthCard";
+import Input from "../components/ui/Input";
+import PasswordInput from "../components/ui/PasswordInput";
+import Button from "../components/ui/Button";
+import Alert from "../components/ui/Alert";
+import { useAuth } from "../hooks/useAuth";
+import { roleHome } from "../utils/roleHome";
 import { validateLogin } from "../utils/validators";
 
 export default function Login() {
@@ -20,6 +21,7 @@ export default function Login() {
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
+    setErrors((current) => ({ ...current, [e.target.name]: undefined }));
   }
 
   async function handleSubmit(e) {
@@ -53,7 +55,7 @@ export default function Login() {
       footer={
         <>
           New here?{" "}
-          <Link to="/register" className="font-semibold text-brand-700">
+          <Link to="/register" className="font-semibold text-blue-700">
             Create an account
           </Link>
         </>
