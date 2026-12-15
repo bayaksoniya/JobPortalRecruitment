@@ -26,7 +26,8 @@ export function validateRegister(body) {
     phone,
     password,
     confirmPassword,
-    role = "job_seeker",
+    role,
+    terms,
   } = body ?? {};
   if (
     typeof name !== "string" ||
@@ -48,14 +49,14 @@ export function validateRegister(body) {
   if (!PHONE_REGEX.test(phone.trim())) {
     return "Phone must be a valid Nepali mobile number (98XXXXXXXX)";
   }
-  if (password.length < 8) {
-    return "Password must be at least 8 characters";
+  if (password.length < 8 || password.length > 72) {
+    return "Password must be 8 to 72 characters";
   }
-  if (password.length > 72) {
-    return "Password must be at most 72 characters";
-  }
-  if (confirmPassword !== undefined && confirmPassword !== password) {
+  if (typeof confirmPassword !== "string" || confirmPassword !== password) {
     return "Passwords do not match";
+  }
+  if (terms !== true) {
+    return "You must accept the terms to create an account";
   }
   if (!SIGNUP_ROLES.includes(role)) {
     return "Role must be job_seeker or employer";
@@ -73,7 +74,13 @@ export function validateLogin(body) {
   ) {
     return "Email and password are required";
   }
-  if (role !== undefined && !LOGIN_ROLES.includes(role)) {
+  if (!EMAIL_REGEX.test(email.trim())) {
+    return "Email is not valid";
+  }
+  if (password.length < 8 || password.length > 72) {
+    return "Password must be 8 to 72 characters";
+  }
+  if (!LOGIN_ROLES.includes(role)) {
     return "Role is not valid";
   }
   return null;
@@ -97,7 +104,7 @@ function toNullableNumber(value) {
   return value === undefined || value === null ? null : Number(value);
 }
 
-export function validateJob(body) {
+export function validateJob(body, { allowPastDeadline = false } = {}) {
   const {
     title,
     description,
@@ -149,7 +156,7 @@ export function validateJob(body) {
   ) {
     return "Deadline must be a date in YYYY-MM-DD format";
   }
-  if (deadline < new Date().toISOString().slice(0, 10)) {
+  if (!allowPastDeadline && deadline < new Date().toISOString().slice(0, 10)) {
     return "Deadline cannot be in the past";
   }
   return null;
