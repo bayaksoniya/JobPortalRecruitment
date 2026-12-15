@@ -18,7 +18,7 @@ export default function Input({
         aria-invalid={error ? "true" : "false"}
         className={`${compact ? "min-h-0 h-[34px] rounded-md px-2 text-xs" : "min-h-11 rounded-lg px-3 text-base"} w-full border bg-white
 text-slate-900 outline-none placeholder:text-slate-400
-focus:border-brand-600 focus:ring-2 focus:ring-brand-100 ${
+focus:border-blue-600 focus:ring-2 focus:ring-blue-100 ${
           error ? "border-red-500" : "border-slate-300"
         } ${className}`}
         {...props}
