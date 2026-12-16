@@ -38,9 +38,12 @@ export async function login(req, res) {
   const passwordMatches = user
     ? await bcrypt.compare(req.body.password, user.password_hash)
     : false;
-  const roleMatches = !req.body.role || (user && user.role === req.body.role);
-  if (!user || !passwordMatches || !roleMatches) {
+  if (!user || !passwordMatches) {
     throw new AppError("Invalid email or password", 401);
+  }
+  if (req.body.role && user.role !== req.body.role) {
+    const roleName = user.role.replace("_", " ");
+    throw new AppError(`This account is registered as ${roleName}. Select that role to log in.`, 403);
   }
   if (user.status === "flagged") {
     throw new AppError("Your account has been flagged. Contact the admin", 403);

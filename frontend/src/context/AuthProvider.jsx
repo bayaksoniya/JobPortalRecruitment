@@ -1,7 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { api } from "../api/client";
-
-const AuthContext = createContext(null);
+import { useCallback, useEffect, useState } from "react";
+import AuthContext from "./AuthContext";
+import { getCurrentUser, login as loginRequest, logout as logoutRequest, register as registerRequest } from "../api/auth";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -9,7 +8,7 @@ export function AuthProvider({ children }) {
 
   const refresh = useCallback(async () => {
     try {
-      const data = await api("/auth/me");
+      const data = await getCurrentUser();
       setUser(data.user);
       return data.user;
     } catch {
@@ -20,7 +19,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    api("/auth/me")
+    getCurrentUser()
       .then((data) => active && setUser(data.user))
       .catch(() => active && setUser(null))
       .finally(() => active && setLoading(false));
@@ -30,18 +29,18 @@ export function AuthProvider({ children }) {
   }, []);
 
   async function login({ email, password, role }) {
-    await api("/auth/login", { method: "POST", body: { email, password, role } });
+    await loginRequest({ email, password, role });
     return refresh();
   }
 
   async function register(form) {
-    await api("/auth/register", { method: "POST", body: form });
-    return login({ email: form.email, password: form.password });
+    await registerRequest(form);
+    return login({ email: form.email, password: form.password, role: form.role });
   }
 
   async function logout() {
     try {
-      await api("/auth/logout", { method: "POST" });
+      await logoutRequest();
     } finally {
       setUser(null);
     }
@@ -52,16 +51,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth must be used inside AuthProvider.");
-  return context;
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function roleHome() {
-  return "/dashboard";
 }

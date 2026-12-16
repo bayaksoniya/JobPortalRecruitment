@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import AuthCard from "../Components/Auth/AuthCard";
-import Input from "../Components/ui/Input";
-import PasswordInput from "../Components/ui/Passwordinput";
-import Button from "../Components/ui/Button";
-import { useAuth, roleHome } from "../context/AuthContext";
-import Alert from "../Components/ui/Alert";
+import AuthCard from "../components/auth/AuthCard";
+import Input from "../components/ui/Input";
+import PasswordInput from "../components/ui/PasswordInput";
+import Button from "../components/ui/Button";
+import { useAuth } from "../hooks/useAuth";
+import { roleHome } from "../utils/roleHome";
+import Alert from "../components/ui/Alert";
 import { validateRegister } from "../utils/validators";
 
 export default function Register() {
@@ -28,6 +29,7 @@ export default function Register() {
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+    setErrors((current) => ({ ...current, [name]: undefined }));
   }
 
   async function handleSubmit(e) {
@@ -46,14 +48,11 @@ export default function Register() {
         password: form.password,
         confirmPassword: form.confirmPassword,
         role: form.role,
+        terms: form.terms,
       });
       navigate(roleHome(), { replace: true });
     } catch (error) {
-      if (error.status === 409) {
-        setErrors({ email: error.message });
-      } else {
-        setAlert(error.message);
-      }
+      setAlert(error.message);
     } finally {
       setSubmitting(false);
     }
@@ -66,7 +65,7 @@ export default function Register() {
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-brand-700">
+          <Link to="/login" className="font-semibold text-blue-700">
             Log in
           </Link>
         </>
@@ -145,7 +144,7 @@ export default function Register() {
               name="terms"
               checked={form.terms}
               onChange={handleChange}
-              className="h-4 w-4 accent-brand-600"
+              className="h-4 w-4 accent-blue-600"
             />
             I agree to the terms and privacy policy
           </label>

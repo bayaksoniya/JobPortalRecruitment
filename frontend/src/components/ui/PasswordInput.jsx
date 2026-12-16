@@ -13,7 +13,7 @@ export default function PasswordInput({ showToggle = true, ...props }) {
             type="checkbox"
             checked={visible}
             onChange={() => setVisible(!visible)}
-            className="h-4 w-4 accent-brand-600"
+            className="h-4 w-4 accent-blue-600"
           />
           Show password
         </label>

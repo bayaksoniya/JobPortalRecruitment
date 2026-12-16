@@ -1,4 +1,4 @@
-import Container from "../Components/layout/Container";
+import Container from "../components/layout/Container";
 
 const sections = [
   {

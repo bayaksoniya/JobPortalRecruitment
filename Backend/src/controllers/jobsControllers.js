@@ -7,6 +7,7 @@ import {
   searchJobs,
   findJobById,
   listJobsByCompany,
+  listAllJobs,
   insertJob,
   updateJobById,
   deleteJobById,
@@ -71,6 +72,11 @@ export async function getJobs(req, res) {
   res.json({ count: rows.length, jobs: rows.map(publicJob) });
 }
 
+export async function getAllJobsForAdmin(req, res) {
+  const rows = await listAllJobs();
+  res.json({ count: rows.length, jobs: rows.map(publicJob) });
+}
+
 export async function getJobById(req, res) {
   const job = await findJobById(parseId(req.params.id));
   if (!job) {
@@ -106,8 +112,15 @@ export async function createJob(req, res) {
 }
 
 export async function updateJob(req, res) {
-  const existing = await getOwnedJob(req);
-  const error = validateJob(req.body);
+  const existing = req.user.role === "admin"
+    ? await findJobById(parseId(req.params.id))
+    : await getOwnedJob(req);
+  if (!existing) {
+    throw new AppError("Job not found", 404);
+  }
+  const error = validateJob(req.body, {
+    allowPastDeadline: existing.deadline === req.body?.deadline,
+  });
   if (error) {
     throw new AppError(error, 400);
   }
