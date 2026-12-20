@@ -2,69 +2,29 @@ import { Link } from "react-router-dom";
 import Container from "../Components/layout/Container";
 import Hero from "../Components/landing/Hero";
 
-const stats = [
-  ["6", "Open jobs"],
-  ["5", "Hiring companies"],
-  ["5", "Job categories"],
-  ["5", "Registered users"],
-];
-
-const categories = ["IT", "Teaching", "Health", "Business", "Design"];
-
+const stats = [["6", "Open jobs", "▣", "blue"], ["5", "Hiring companies", "▦", "emerald"], ["5", "Job categories", "▦", "amber"], ["5", "Registered users", "♙", "violet"]];
+const categories = [["IT", "2 jobs", "▦", "blue"], ["Teaching", "1 job", "♧", "emerald"], ["Health", "1 job", "⊙", "rose"], ["Business", "2 jobs", "▣", "amber"], ["Design", "1 job", "╱", "violet"]];
 const jobs = [
-  { initials: "HT", title: "Frontend Developer", company: "Himalayan Tech · Kathmandu", type: "Full-time", salary: "NPR 60,000–85,000", date: "2026-11-15", category: "IT", tags: ["HTML", "CSS", "JavaScript"] },
-  { initials: "EA", title: "Secondary Maths Teacher", company: "Everest Academy · Lalitpur", type: "Full-time", salary: "NPR 35,000–50,000", date: "2026-11-02", category: "Teaching", tags: ["Maths", "Lesson planning"] },
-  { initials: "PC", title: "Staff Nurse", company: "Patan Care Clinic · Lalitpur", type: "Shift", salary: "NPR 40,000–55,000", date: "2026-10-28", category: "Health", tags: ["Patient care", "Records"] },
-  { initials: "AT", title: "Sales Executive", company: "Annapurna Traders · Pokhara", type: "Full-time", salary: "NPR 30,000–45,000", date: "2026-11-20", category: "Business", tags: ["Negotiation", "Excel"] },
+  { initials: "HT", title: "Frontend Developer", company: "Himalaya Tech", location: "Kathmandu", type: "Full-time", salary: "NPR 60,000 – 85,000", category: "IT", tags: ["HTML/CSS", "JavaScript"], date: "2 days ago" },
+  { initials: "EA", title: "Secondary Maths Teacher", company: "Everest Academy", location: "Lalitpur", type: "Full-time", salary: "NPR 35,000 – 50,000", category: "Teaching", tags: ["Maths", "Lesson planning"], date: "3 days ago" },
+  { initials: "PC", title: "Staff Nurse", company: "Patan Care Clinic", location: "Lalitpur", type: "Shift", salary: "NPR 40,000 – 55,000", category: "Health", tags: ["Patient care", "Records"], date: "4 days ago" },
+  { initials: "AT", title: "Sales Executive", company: "Annapurna Traders", location: "Pokhara", type: "Full-time", salary: "NPR 30,000 – 45,000", category: "Business", tags: ["Negotiation", "Excel"], date: "5 days ago" },
+  { initials: "HT", title: "UI/UX Designer", company: "Himalaya Tech", location: "Kathmandu", type: "Remote", salary: "NPR 55,000 – 75,000", category: "Design", tags: ["Figma", "Prototyping"], date: "1 week ago" },
+  { initials: "AT", title: "Customer Support Officer", company: "Annapurna Traders", location: "Pokhara", type: "Part-time", salary: "NPR 25,000 – 32,000", category: "Business", tags: ["Communication", "CRM"], date: "1 week ago" },
 ];
+const color = { blue: "bg-blue-50 text-blue-600", emerald: "bg-emerald-50 text-emerald-600", amber: "bg-amber-50 text-amber-600", violet: "bg-violet-50 text-violet-600", rose: "bg-rose-50 text-rose-600" };
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-[#f3f7fd] pb-8">
-      <Hero />
-      <Container className="pt-3">
-        <section aria-label="Portal statistics" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {stats.map(([value, label]) => (
-            <div key={label} className="rounded-lg border border-[#e4ebf5] bg-white px-3 py-2.5 shadow-sm">
-              <p className="text-lg font-bold leading-5 text-blue-600">{value}</p>
-              <p className="mt-0.5 text-xs text-slate-500">{label}</p>
-            </div>
-          ))}
-        </section>
-
-        <section className="mt-3" aria-labelledby="categories-title">
-          <h2 id="categories-title" className="text-sm font-bold text-slate-800">Browse by category</h2>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {categories.map((category) => <span key={category} className="rounded-full bg-[#deebfc] px-2.5 py-1 text-[10px] font-medium leading-none text-slate-600">{category}</span>)}
-          </div>
-        </section>
-
-        <section className="mt-4" aria-labelledby="latest-jobs-title">
-          <h2 id="latest-jobs-title" className="text-sm font-bold text-slate-800">Latest jobs</h2>
-          <div className="mt-1.5 grid gap-2.5 sm:grid-cols-2">
-            {jobs.map((job) => (
-              <article key={job.title} className="rounded-lg border border-[#e4ebf5] bg-white px-2.5 py-2 shadow-sm sm:px-3">
-                <div className="flex items-start gap-2">
-                  <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#e0ecfb] text-[9px] font-bold text-slate-700">{job.initials}</div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="truncate text-[11px] font-bold leading-4 text-slate-800">{job.title}</h3>
-                      <span className="shrink-0 rounded-full bg-[#deebfc] px-2 py-0.5 text-[9px] leading-3 text-slate-600">{job.category}</span>
-                    </div>
-                    <p className="text-[9px] leading-3 text-slate-500">{job.company} · {job.type}</p>
-                    <p className="mt-0.5 text-[9px] font-semibold leading-3 text-slate-700">{job.salary} <span className="font-normal text-slate-500">· Apply by {job.date}</span></p>
-                    <div className="mt-1 flex flex-wrap gap-1">{job.tags.map((tag) => <span key={tag} className="rounded-full bg-[#e8f0fb] px-2 py-0.5 text-[8px] leading-3 text-slate-600">{tag}</span>)}</div>
-                    <div className="mt-1 flex gap-1.5">
-                      <Link to="/login" className="rounded bg-blue-600 px-2.5 py-1 text-[9px] font-semibold leading-3 text-white hover:bg-blue-700">View details</Link>
-                      <Link to="/login" className="rounded bg-[#deebfc] px-2.5 py-1 text-[9px] font-semibold leading-3 text-slate-700 hover:bg-blue-100">Save</Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      </Container>
-    </main>
-  );
+  return <main className="bg-white text-slate-900">
+    <Hero />
+    <Container className="pb-8">
+      <section aria-label="Portal statistics" className="grid grid-cols-2 gap-3 border-b border-slate-100 py-5 sm:grid-cols-4">{stats.map(([value, label, icon, tone]) => <div key={label} className="flex items-center gap-2"><span className={`flex h-8 w-8 items-center justify-center rounded-full text-sm ${color[tone]}`}>{icon}</span><div><p className="font-serif text-lg font-bold leading-5">{value}</p><p className="text-[10px] text-slate-500">{label}</p></div></div>)}</section>
+      <section className="mt-5" aria-labelledby="categories-title"><div className="flex items-center justify-between"><h2 id="categories-title" className="font-serif text-lg font-bold">Browse by category</h2><a href="#categories-title" className="text-[10px] font-semibold text-blue-600">View all categories →</a></div><div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">{categories.map(([name, count, icon, tone]) => <a href="#latest-jobs-title" key={name} className="group rounded-lg border border-slate-200 p-3 transition hover:border-blue-300 hover:shadow-sm"><div className="flex items-center justify-between"><span className={`flex h-7 w-7 items-center justify-center rounded-md text-sm ${color[tone]}`}>{icon}</span><span className="text-slate-400">→</span></div><h3 className="mt-2 text-xs font-bold">{name}</h3><p className="text-[9px] text-slate-400">{count}</p></a>)}</div></section>
+      <section className="mt-6" aria-labelledby="latest-jobs-title"><div className="flex items-end justify-between"><div><h2 id="latest-jobs-title" className="font-serif text-lg font-bold">Latest jobs</h2><p className="text-[10px] text-slate-500">Fresh openings from verified employers.</p></div><Link to="/login" className="text-[10px] font-semibold text-blue-600">See all jobs →</Link></div><div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">{jobs.map((job, i) => <article key={job.title} className="rounded-lg border border-slate-200 p-3 transition hover:border-blue-200 hover:shadow-sm"><div className="flex items-start gap-2"><span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[10px] font-bold ${color[i === 1 ? "emerald" : i === 2 ? "rose" : i === 3 || i === 5 ? "amber" : "blue"]}`}>{job.initials}</span><div className="min-w-0 flex-1"><div className="flex justify-between gap-2"><h3 className="truncate text-xs font-bold">{job.title}</h3><span className="text-slate-400">♧</span></div><p className="text-[9px] text-slate-500">{job.company}</p></div></div><div className="mt-2 flex gap-3 text-[9px] text-slate-500"><span>⌖ {job.location}</span><span>◷ {job.type}</span></div><p className="mt-2 text-[10px] font-bold text-emerald-700">{job.salary}</p><div className="mt-1.5 flex flex-wrap gap-1">{[job.category, ...job.tags].map(tag => <span key={tag} className="rounded-full bg-slate-100 px-2 py-0.5 text-[8px] text-slate-600">{tag}</span>)}</div><div className="mt-2 flex items-center justify-between border-t border-slate-100 pt-2"><span className="text-[9px] text-slate-400">{job.date}</span><Link to="/login" className="rounded border border-blue-500 px-2.5 py-1 text-[9px] font-semibold text-blue-600 hover:bg-blue-50">View details</Link></div></article>)}</div></section>
+    </Container>
+    <section id="how-it-works" className="bg-slate-50 py-6"><Container><h2 className="text-center font-serif text-lg font-bold">How CareerConnect works</h2><div className="mt-4 grid gap-3 sm:grid-cols-3">{[["01", "Create your account", "Sign up as a job seeker or an employer in under a minute."], ["02", "Search or post", "Seekers filter and apply. Employers publish a job with skills and a deadline."], ["03", "Track every step", "Pending, shortlisted or rejected — status updates and email alerts, live."]].map(([n, title, copy]) => <article key={n} className="rounded-lg border border-slate-200 bg-white p-4"><div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white">⌕</span><span className="text-[9px] text-slate-400">{n}</span></div><h3 className="mt-2 text-xs font-bold">{title}</h3><p className="mt-1 text-[9px] leading-4 text-slate-600">{copy}</p></article>)}</div></Container></section>
+    <Container className="py-5"><section className="relative overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 px-5 py-6 text-white sm:px-7"><div className="pointer-events-none absolute -right-3 -top-12 h-36 w-36 rounded-full border-[24px] border-white/5"/><h2 className="font-serif text-xl font-bold">Hiring? Reach candidates today.</h2><p className="mt-1 text-[10px] text-blue-100">Post a job, review applicants and schedule interviews from one dashboard.</p><div className="mt-3 flex flex-wrap gap-2"><Link to="/register" className="rounded bg-white px-3 py-2 text-[10px] font-bold text-blue-600">⊕ Post a job</Link><Link to="/register" className="rounded border border-white/70 px-3 py-2 text-[10px] font-semibold text-white">Create employer account</Link></div></section></Container>
+    <footer className="bg-[#101a2b] py-6 text-slate-300"><Container><div className="grid gap-5 sm:grid-cols-4"><div><Link to="/" className="font-serif text-sm font-bold text-white">▣ CareerConnect</Link><p className="mt-2 max-w-xs text-[9px] leading-4 text-slate-400">Connecting job seekers and employers across Nepal, with one place for jobs, applications and answers.</p></div>{[["For job seekers", "Browse jobs", "Create profile", "Saved jobs", "Track applications"], ["For employers", "Post a job", "Manage applicants", "Company profile", "Interview scheduling"], ["Company", "About us", "Contact", "Privacy policy", "Terms of use"]].map(([title, ...items]) => <div key={title}><h3 className="text-[10px] font-bold text-white">{title}</h3><div className="mt-2 grid gap-1 text-[9px] text-slate-400">{items.map(item => <a key={item} href={item === "Terms of use" ? "/terms" : "#"} className="hover:text-white">{item}</a>)}</div></div>)}</div><div className="mt-5 border-t border-slate-700 pt-3 text-[8px] text-slate-400">© {new Date().getFullYear()} CareerConnect. All rights reserved.</div></Container></footer>
+  </main>;
 }
+
