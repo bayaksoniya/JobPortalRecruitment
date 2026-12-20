@@ -35,7 +35,7 @@ export default function Navbar() {
             <a href="/#latest-jobs-title" className="hover:text-blue-600">Find jobs</a>
             {isLight && <><a href="/#categories-title" className="hover:text-blue-600">Companies</a><a href="/#how-it-works" className="hover:text-blue-600">About</a></>}
             {!isLight && user ? (
-              <Link to="/dashboard" className="hover:text-white">Dashboard</Link>{(roleLinks[user.role] ?? []).map(([label, path]) => <Link key={path} to={path} className="hover:text-white">{label}</Link>)}
+              <><Link to="/dashboard" className="hover:text-white">Dashboard</Link>{(roleLinks[user.role] ?? []).map(([label, path]) => <Link key={path} to={path} className="hover:text-white">{label}</Link>)}</>
             ) : !isLight ? (
               <>
                 <Link to="/login" className="hover:text-white">Log in</Link>
@@ -77,5 +77,6 @@ export default function Navbar() {
     </header>
   );
 }
+
 
 
