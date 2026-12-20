@@ -21,6 +21,9 @@ export default function App() {
               <Route path="/terms" element={<Terms />} />
               <Route element={<ProtectedRoute />}>
                 <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/seeker/dashboard" element={<Dashboard />} />
+                <Route path="/company/dashboard" element={<Dashboard />} />
+                <Route path="/admin" element={<Dashboard />} />
               </Route>
               <Route path="*" element={<NotFound />} />
             </Route>
