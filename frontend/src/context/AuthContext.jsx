@@ -62,6 +62,9 @@ export function useAuth() {
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export function roleHome() {
+export function roleHome(user) {
+  if (user?.role === "job_seeker") return "/seeker/dashboard";
+  if (user?.role === "employer") return "/company/dashboard";
+  if (user?.role === "admin") return "/admin";
   return "/dashboard";
 }
