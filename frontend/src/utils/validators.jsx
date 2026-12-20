@@ -1,4 +1,4 @@
-export function validateLogin({ email, password, role }) {
+export function validateLogin({ email, password }) {
   const errors = {};
 
   if (!email.trim()) {
@@ -8,8 +8,6 @@ export function validateLogin({ email, password, role }) {
   }
 
   if (!password) errors.password = "Password is required.";
-  if (!role) errors.role = "Select a role.";
-
   return errors;
 }
 
