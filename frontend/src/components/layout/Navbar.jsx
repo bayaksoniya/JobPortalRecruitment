@@ -25,29 +25,29 @@ export default function Navbar() {
 
   return (
     <header className={`relative z-20 h-16 border-b shadow-sm ${isLight ? "border-slate-200 bg-white text-slate-900" : "border-t-2 border-sky-400 bg-[#0b2341] text-white"}`}>
-      <div className={`mx-auto flex h-full w-full items-center px-4 sm:px-6 ${isLight ? "max-w-[1080px] sm:grid sm:grid-cols-[1fr_auto_1fr]" : "max-w-[800px]"}`}>
+      <div className={`mx-auto flex h-full w-full items-center px-4 sm:px-6 ${isLight ? "max-w-[1080px] sm:grid sm:grid-cols-[1fr_auto_1fr]" : "max-w-[1200px]"}`}>
         <div className={isLight ? "contents" : "flex min-w-0 items-center gap-5"}>
           <Link to="/" className={`flex items-center gap-2 justify-self-start font-bold tracking-tight ${isLogin ? "text-xl" : "text-[13px]"}`}>
             <span className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs text-white ${isLight ? "bg-blue-600" : "bg-[#8fb8ff]"}`}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="1.8"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2M8 10v7m4-7v7m4-7v7"/></svg></span><span>Career<span className={isLight ? "text-blue-600" : ""}>Connect</span></span>
           </Link>
-          <nav className={`hidden items-center gap-8 text-xs sm:flex ${isLight ? "text-slate-600" : "text-slate-300"}`}>
-            <Link to="/" className={isLight ? "px-1 py-2 hover:text-blue-600" : "rounded-md bg-[#18395f] px-2.5 py-1 hover:text-white"}>Home</Link>
-            <a href="/#latest-jobs-title" className="hover:text-blue-600">Find jobs</a>
+          <nav className={`hidden items-center text-xs sm:flex ${isLight ? "gap-8 text-slate-600" : "gap-2 whitespace-nowrap text-slate-300 lg:gap-4"}`}>
+            <Link to="/" className={isLight ? "px-1 py-2 hover:text-blue-600" : "rounded-md bg-[#18395f] px-3 py-2 hover:text-white"}>Home</Link>
+            <a href="/#latest-jobs-title" className={isLight ? "hover:text-blue-600" : "rounded-md px-3 py-2 hover:bg-[#18395f] hover:text-white"}>Find jobs</a>
             {isLight && <><a href="/#categories-title" className="hover:text-blue-600">Companies</a><a href="/#how-it-works" className="hover:text-blue-600">About</a></>}
             {!isLight && user ? (
-              <><Link to="/dashboard" className="hover:text-white">Dashboard</Link>{(roleLinks[user.role] ?? []).map(([label, path]) => <Link key={path} to={path} className="hover:text-white">{label}</Link>)}</>
+              <><Link to="/dashboard" className="rounded-md px-3 py-2 hover:bg-[#18395f] hover:text-white">Dashboard</Link>{(roleLinks[user.role] ?? []).map(([label, path]) => <Link key={path} to={path} className="rounded-md px-3 py-2 hover:bg-[#18395f] hover:text-white">{label}</Link>)}</>
             ) : !isLight ? (
               <>
-                <Link to="/login" className="hover:text-white">Log in</Link>
-                <Link to="/register" className="hover:text-white">Register</Link>
+                <Link to="/login" className="rounded-md px-3 py-2 hover:bg-[#18395f] hover:text-white">Log in</Link>
+                <Link to="/register" className="rounded-md px-3 py-2 hover:bg-[#18395f] hover:text-white">Register</Link>
               </>
             ) : null}
-            {!isLight && <Link to="/terms" className="hover:text-white">Terms &amp; Conditions</Link>}
+            {!isLight && <Link to="/terms" className="rounded-md px-3 py-2 hover:bg-[#18395f] hover:text-white">Terms &amp; Conditions</Link>}
           </nav>
         </div>
         <div className={`flex items-center ${isLight ? "ml-auto gap-2.5 sm:ml-0 sm:justify-self-end" : "ml-auto"}`}>
           {user && !isLogin ? (
-            <button type="button" onClick={handleLogout} className="hidden rounded-md border border-[#24476e] bg-[#122f54] px-3 py-1 text-[10px] text-slate-200 hover:bg-[#18395f] sm:block">{user.name} · Log out</button>
+            <button type="button" onClick={handleLogout} className="hidden whitespace-nowrap rounded-md border border-[#24476e] bg-[#122f54] px-4 py-2 text-xs text-slate-200 hover:bg-[#18395f] sm:block">{user.name} · Log out</button>
           ) : (
             <Link to="/login" className={`${isLogin ? "px-4" : "hidden px-4 sm:block"} rounded-lg py-2 text-sm font-semibold ${isLight ? "bg-blue-50 text-blue-600 hover:bg-blue-100" : "border border-[#24476e] bg-[#122f54] text-slate-200 hover:bg-[#18395f]"}`}>Log in</Link>
           )}
