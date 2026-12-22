@@ -80,7 +80,7 @@ export function validateLogin(body) {
   if (password.length < 8 || password.length > 72) {
     return "Password must be 8 to 72 characters";
   }
-  if (!LOGIN_ROLES.includes(role)) {
+  if (role !== undefined && !LOGIN_ROLES.includes(role)) {
     return "Role is not valid";
   }
   return null;
