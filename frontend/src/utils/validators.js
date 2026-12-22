@@ -3,7 +3,7 @@ const PHONE_REGEX = /^9[78]\d{8}$/;
 const SIGNUP_ROLES = ["job_seeker", "employer"];
 const LOGIN_ROLES = [...SIGNUP_ROLES, "admin"];
 
-export function validateLogin({ email = "", password = "", role = "" } = {}) {
+export function validateLogin({ email = "", password = "", role } = {}) {
   const errors = {};
 
   if (!email.trim()) {
@@ -17,7 +17,9 @@ export function validateLogin({ email = "", password = "", role = "" } = {}) {
   } else if (password.length < 8 || password.length > 72) {
     errors.password = "Password must be 8 to 72 characters.";
   }
-  if (!LOGIN_ROLES.includes(role)) errors.role = "Select a valid account type.";
+  if (role !== undefined && !LOGIN_ROLES.includes(role)) {
+    errors.role = "Select a valid account type.";
+  }
 
   return errors;
 }
