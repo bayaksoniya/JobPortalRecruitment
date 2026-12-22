@@ -46,6 +46,16 @@ RETURNING id, name, description`,
   return result.rows[0];
 }
 
+export async function updateCategory(id, name, description) {
+  const result = await pool.query(
+    `UPDATE categories SET name = $1, description = $2
+WHERE id = $3
+RETURNING id, name, description`,
+    [name, description, id],
+  );
+  return result.rows[0];
+}
+
 export async function deleteCategory(id) {
   const result = await pool.query("DELETE FROM categories WHERE id = $1", [id]);
   return result.rowCount > 0;
