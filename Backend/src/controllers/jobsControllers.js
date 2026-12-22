@@ -1,7 +1,7 @@
 import { AppError } from "../utils/AppError.js";
 import { parseId, validateJob } from "../utils/validator.js";
 import { JOB_TYPES } from "../data/jobsData.js";
-import { findCompanyByUserId } from "../models/companyModel.js";
+import { findCompanyById, findCompanyByUserId, listCompanies } from "../models/companyModel.js";
 import { findCategoryById } from "../models/categoryModel.js";
 import {
   searchJobs,
@@ -75,6 +75,32 @@ export async function getJobs(req, res) {
 export async function getAllJobsForAdmin(req, res) {
   const rows = await listAllJobs();
   res.json({ count: rows.length, jobs: rows.map(publicJob) });
+}
+
+export async function getCompaniesForAdmin(req, res) {
+  const companies = await listCompanies();
+  res.json({ count: companies.length, companies });
+}
+
+export async function createJobForAdmin(req, res) {
+  const error = validateJob(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+  const companyId = Number(req.body.companyId);
+  if (!Number.isInteger(companyId) || companyId < 1) {
+    throw new AppError("Choose a company for this job", 400);
+  }
+  const company = await findCompanyById(companyId);
+  if (!company) {
+    throw new AppError("Company not found", 400);
+  }
+  const fields = jobFields(req.body);
+  if (!(await findCategoryById(fields.categoryId))) {
+    throw new AppError("Category not found", 400);
+  }
+  const job = await insertJob(company.id, fields);
+  res.status(201).json({ message: "Job posted", job: publicJob(job) });
 }
 
 export async function getJobById(req, res) {

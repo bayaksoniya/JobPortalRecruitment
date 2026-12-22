@@ -20,3 +20,13 @@ export async function findCompanyByUserId(userId) {
   ]);
   return result.rows[0];
 }
+
+export async function findCompanyById(id) {
+  const result = await pool.query("SELECT id, name FROM companies WHERE id = $1", [id]);
+  return result.rows[0];
+}
+
+export async function listCompanies() {
+  const result = await pool.query("SELECT id, name FROM companies ORDER BY name");
+  return result.rows;
+}

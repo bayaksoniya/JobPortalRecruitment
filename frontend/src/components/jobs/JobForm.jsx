@@ -20,7 +20,7 @@ function jobToForm(job) {
   };
 }
 
-export default function JobForm({ initialJob, onSubmit, onCancel, submitting }) {
+export default function JobForm({ initialJob, onSubmit, onCancel, submitting, companies = [], requireCompany = false }) {
   const [form, setForm] = useState(() => jobToForm(initialJob));
   const [categories, setCategories] = useState([]);
   const [error, setError] = useState("");
@@ -56,6 +56,10 @@ export default function JobForm({ initialJob, onSubmit, onCancel, submitting }) 
   return (
     <form onSubmit={submit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
       <Alert>{error}</Alert>
+      {requireCompany && <Input as="select" id="job-company" name="companyId" label="Company" value={form.companyId ?? ""} onChange={change} required>
+        <option value="">Choose a company</option>
+        {companies.map((company) => <option key={company.id} value={company.id}>{company.name}</option>)}
+      </Input>}
       <Input id="job-title" name="title" label="Job title" value={form.title} onChange={change} required minLength={3} maxLength={150} />
       <div className="flex flex-col gap-1.5">
         <label htmlFor="job-description" className="text-sm font-semibold text-slate-700">Description</label>
