@@ -1,6 +1,6 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^9[78]\d{8}$/;
-const SIGNUP_ROLES = ["job_seeker", "employer"];
+const SIGNUP_ROLES = ["job_seeker", "employer", "admin"];
 const LOGIN_ROLES = [...SIGNUP_ROLES, "admin"];
 
 export function validateLogin({ email = "", password = "", role } = {}) {
@@ -31,6 +31,7 @@ export function validateRegister({
   password,
   confirmPassword,
   role,
+  profilePicture,
   terms,
 } = {}) {
   const errors = {};
@@ -58,6 +59,9 @@ export function validateRegister({
     errors.confirmPassword = "Passwords do not match.";
   }
   if (!SIGNUP_ROLES.includes(role)) errors.role = "Select a valid account type.";
+  if (role !== "admin" && !profilePicture) errors.profilePicture = "A profile picture is required.";
+  if (profilePicture && !["image/jpeg", "image/png", "image/webp"].includes(profilePicture.type)) errors.profilePicture = "Choose a JPG, PNG or WEBP image.";
+  if (profilePicture && profilePicture.size > 5 * 1024 * 1024) errors.profilePicture = "Image must be 5 MB or smaller.";
   if (terms !== true) errors.terms = "You must agree before creating an account.";
 
   return errors;
