@@ -1,3 +1,5 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import { AppError } from "../utils/AppError.js";
 import { parseId, validateUserStatus } from "../utils/validator.js";
 import { ROLES } from "../data/jobsData.js";
@@ -46,6 +48,9 @@ export async function changeUserStatus(req, res) {
 
 export async function removeUser(req, res) {
   const user = await getManageableUser(req);
-  await deleteUser(user.id);
+  const deleted = await deleteUser(user.id);
+  if (deleted?.profile_picture?.startsWith("/uploads/profile-pictures/")) {
+    await fs.unlink(path.resolve("uploads", "profile-pictures", path.basename(deleted.profile_picture))).catch(() => {});
+  }
   res.json({ message: "User deleted" });
 }
