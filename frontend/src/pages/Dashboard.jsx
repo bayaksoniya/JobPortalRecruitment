@@ -8,9 +8,9 @@ import { useAuth } from "../hooks/useAuth";
 
 const ROLE_LABELS = { job_seeker: "Job seeker", employer: "Employer", admin: "Admin" };
 const roleLinks = {
-  job_seeker: [["Find jobs", "/jobs"], ["My applications", "/applications/mine"]],
-  employer: [["My job listings", "/employer/jobs"], ["Applications", "/employer/applications"]],
-  admin: [["Manage jobs", "/admin/jobs"], ["Manage users", "/admin/users"], ["Manage categories", "/admin/categories"]],
+  job_seeker: [["Find jobs", "/jobs"], ["My applications", "/applications/mine"], ["My profile", "/profile"]],
+  employer: [["My job listings", "/employer/jobs"], ["Applications", "/employer/applications"], ["My profile", "/profile"]],
+  admin: [["Manage jobs", "/admin/jobs"], ["Manage users", "/admin/users"], ["Manage categories", "/admin/categories"], ["My profile", "/profile"]],
 };
 
 export default function Dashboard() {
