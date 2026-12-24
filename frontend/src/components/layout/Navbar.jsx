@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { Menu, X } from "lucide-react";
@@ -8,6 +8,7 @@ const roleLinks = {
   employer: [["My jobs", "/employer/jobs"], ["Applications", "/employer/applications"]],
   admin: [["Manage jobs", "/admin/jobs"], ["Users", "/admin/users"], ["Categories", "/admin/categories"]],
 };
+const API_ROOT = (import.meta.env.VITE_API_URL || "").replace(/\/api\/?$/, "");
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -47,7 +48,15 @@ export default function Navbar() {
         </div>
         <div className={`flex items-center ${isLight ? "ml-auto gap-2.5 sm:ml-0 sm:justify-self-end" : "ml-auto"}`}>
           {user && !isLogin ? (
-            <button type="button" onClick={handleLogout} className="hidden whitespace-nowrap rounded-md border border-[#24476e] bg-[#122f54] px-4 py-2 text-xs text-slate-200 hover:bg-[#18395f] sm:block">{user.name} · Log out</button>
+            <div className="hidden items-center gap-2 sm:flex">
+              <Link to="/profile" aria-label={`Open ${user.name}'s profile`} className="flex max-w-44 items-center gap-2 rounded-full py-1 pl-1 pr-3 hover:bg-white/5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#d3f7f1] text-base font-semibold text-[#147c73]">
+                  {user.profile_picture ? <img src={`${API_ROOT}${user.profile_picture}`} alt="" className="h-full w-full object-cover" /> : user.name?.trim().charAt(0).toUpperCase()}
+                </span>
+                <span className="truncate text-sm text-slate-200">{user.name}</span>
+              </Link>
+              <button type="button" onClick={handleLogout} className="whitespace-nowrap rounded-md border border-[#24476e] bg-[#122f54] px-3 py-2 text-xs text-slate-200 hover:bg-[#18395f]">Log out</button>
+            </div>
           ) : (
             <Link to="/login" className={`${isLogin ? "px-4" : "hidden px-4 sm:block"} rounded-lg py-2 text-sm font-semibold ${isLight ? "bg-blue-50 text-blue-600 hover:bg-blue-100" : "border border-[#24476e] bg-[#122f54] text-slate-200 hover:bg-[#18395f]"}`}>Log in</Link>
           )}
@@ -63,6 +72,12 @@ export default function Navbar() {
         {isLight && <><a href="/#categories-title" onClick={() => setOpen(false)} className="rounded px-2 py-2">Companies</a><a href="/#how-it-works" onClick={() => setOpen(false)} className="rounded px-2 py-2">About</a></>}
         {user ? (
           <>
+            <Link to="/profile" onClick={() => setOpen(false)} aria-label={`Open ${user.name}'s profile`} className="mb-1 flex items-center gap-3 rounded-lg border border-white/10 px-2 py-2">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#d3f7f1] text-base font-semibold text-[#147c73]">
+                {user.profile_picture ? <img src={`${API_ROOT}${user.profile_picture}`} alt="" className="h-full w-full object-cover" /> : user.name?.trim().charAt(0).toUpperCase()}
+              </span>
+              <span className="min-w-0 truncate font-medium">{user.name}</span>
+            </Link>
             <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded px-2 py-2">Dashboard</Link>{(roleLinks[user.role] ?? []).map(([label, path]) => <Link key={path} to={path} onClick={() => setOpen(false)} className="rounded px-2 py-2">{label}</Link>)}
             <button type="button" onClick={handleLogout} className="rounded px-2 py-2 text-left">Log out</button>
           </>
