@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import path from "node:path";
 import "dotenv/config";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
@@ -11,6 +12,7 @@ import categoriesRoutes from "./src/routes/categoriesRoutes.js";
 import jobsRoutes from "./src/routes/jobsRoutes.js";
 import applicationsRoutes from "./src/routes/applicationsRoutes.js";
 import adminRoutes from "./src/routes/adminRoutes.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -18,6 +20,7 @@ const PORT = process.env.PORT || 8000;
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
+app.use("/uploads", express.static(path.resolve("uploads"), { fallthrough: false, maxAge: "1d" }));
 app.use(logger);
 
 app.get("/", (req, res) => {
@@ -43,6 +46,7 @@ app.use("/api/categories", categoriesRoutes);
 app.use("/api/jobs", jobsRoutes);
 app.use("/api/applications", applicationsRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/profile", profileRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
