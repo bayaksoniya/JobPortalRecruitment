@@ -35,7 +35,10 @@ export function AuthProvider({ children }) {
 
   async function register(form) {
     await registerRequest(form);
-    return login({ email: form.email, password: form.password, role: form.role });
+    const values = form instanceof FormData
+      ? { email: form.get("email"), password: form.get("password"), role: form.get("role") }
+      : form;
+    return login(values);
   }
 
   async function logout() {
@@ -47,7 +50,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, refresh }}>
       {children}
     </AuthContext.Provider>
   );
