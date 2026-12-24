@@ -8,7 +8,7 @@ import {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^9[78]\d{8}$/;
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-const SIGNUP_ROLES = ["job_seeker", "employer"];
+const SIGNUP_ROLES = ["job_seeker", "employer", "admin"];
 const LOGIN_ROLES = ["job_seeker", "employer", "admin"];
 
 export function parseId(value) {
@@ -55,11 +55,11 @@ export function validateRegister(body) {
   if (typeof confirmPassword !== "string" || confirmPassword !== password) {
     return "Passwords do not match";
   }
-  if (terms !== true) {
+  if (terms !== true && terms !== "true") {
     return "You must accept the terms to create an account";
   }
   if (!SIGNUP_ROLES.includes(role)) {
-    return "Role must be job_seeker or employer";
+    return "Role must be job_seeker, employer or admin";
   }
   return null;
 }
