@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "CareerConnect Sprint 1",
+    "name": "CareerConnect Sprint 5",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -17,20 +17,50 @@
           "name": "Register job seeker",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
             "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Soniya Bayak\",\n  \"email\": \"soniya@test.com\",\n  \"phone\": \"9801234567\",\n  \"password\": \"Pass12345\",\n  \"confirmPassword\": \"Pass12345\",\n  \"role\": \"job_seeker\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Soniya Bayak",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "soniya@test.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "9801234567",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Pass12345",
+                  "type": "text"
+                },
+                {
+                  "key": "confirmPassword",
+                  "value": "Pass12345",
+                  "type": "text"
+                },
+                {
+                  "key": "role",
+                  "value": "job_seeker",
+                  "type": "text"
+                },
+                {
+                  "key": "terms",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "profilePicture",
+                  "type": "file",
+                  "src": ""
                 }
-              }
+              ]
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/register",
@@ -680,6 +710,87 @@
                 "admin",
                 "users",
                 "3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Update my profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Soniya Bayak\",\n  \"email\": \"soniya@test.com\",\n  \"phone\": \"9801234567\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload or replace profile picture",
+          "request": {
+            "method": "PUT",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "profilePicture",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile/picture",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "picture"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete my account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile"
               ]
             }
           }
