@@ -21,14 +21,15 @@ export default function Register() {
     confirmPassword: "",
     role: "job_seeker",
     terms: false,
+    profilePicture: null,
   });
   const [errors, setErrors] = useState({});
   const [alert, setAlert] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e) {
-    const { name, value, type, checked } = e.target;
-    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+    const { name, value, type, checked, files } = e.target;
+    setForm({ ...form, [name]: type === "checkbox" ? checked : type === "file" ? files?.[0] ?? null : value });
     setErrors((current) => ({ ...current, [name]: undefined }));
   }
 
@@ -41,15 +42,12 @@ export default function Register() {
     setSubmitting(true);
     setAlert("");
     try {
-      await register({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        password: form.password,
-        confirmPassword: form.confirmPassword,
-        role: form.role,
-        terms: form.terms,
-      });
+      const payload = new FormData();
+      for (const [key, value] of Object.entries(form)) {
+        if (key !== "profilePicture" && value !== null) payload.append(key, value);
+      }
+      if (form.profilePicture) payload.append("profilePicture", form.profilePicture);
+      await register(payload);
       navigate(roleHome(), { replace: true });
     } catch (error) {
       setAlert(error.message);
@@ -136,7 +134,17 @@ export default function Register() {
         >
           <option value="job_seeker">Job seeker</option>
           <option value="employer">Employer</option>
+          <option value="admin">Admin</option>
         </Input>
+        <Input
+          id="profilePicture"
+          name="profilePicture"
+          type="file"
+          label={`Profile picture${form.role === "admin" ? " (optional)" : " (required)"}`}
+          accept="image/jpeg,image/png,image/webp"
+          onChange={handleChange}
+          error={errors.profilePicture}
+        />
         <div>
           <label className="flex items-center gap-2 text-sm text-slate-600">
             <input
