@@ -4,15 +4,14 @@ const BASE_URL =
 
 export async function api(path, { method = "GET", body } = {}) {
   let response;
+  const isFormData = body instanceof FormData;
 
   try {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
       credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: body ? JSON.stringify(body) : undefined,
+      headers: isFormData ? {} : { "Content-Type": "application/json" },
+      body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,
     });
   } catch (error) {
     console.error("API connection error:", error);
