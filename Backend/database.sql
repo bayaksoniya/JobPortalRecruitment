@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   name VARCHAR(100) NOT NULL,
   email VARCHAR(255) UNIQUE NOT NULL,
   phone VARCHAR(15),
+  profile_picture TEXT,
   password_hash TEXT NOT NULL,
   role VARCHAR(20) NOT NULL DEFAULT 'job_seeker'
     CHECK (role IN ('admin', 'job_seeker', 'employer')),
