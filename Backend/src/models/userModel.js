@@ -11,6 +11,7 @@ name VARCHAR(100) NOT NULL,
 email VARCHAR(255) UNIQUE NOT NULL,
 phone VARCHAR(15),
 password_hash TEXT NOT NULL,
+profile_picture TEXT,
 role VARCHAR(20) NOT NULL DEFAULT 'job_seeker'
 CHECK (role IN (${sqlList(ROLES)})),
 status VARCHAR(20) NOT NULL DEFAULT 'active'
@@ -18,9 +19,10 @@ CHECK (status IN (${sqlList(USER_STATUSES)})),
 created_at TIMESTAMP NOT NULL DEFAULT NOW()
 )
 `);
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_picture TEXT");
 }
 
-const PUBLIC_COLUMNS = "id, name, email, phone, role, status, created_at";
+const PUBLIC_COLUMNS = "id, name, email, phone, role, status, profile_picture, created_at";
 
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [
@@ -37,15 +39,15 @@ export async function findById(id) {
   return result.rows[0];
 }
 
-export async function createAccount({ name, email, phone, passwordHash, role }) {
+export async function createAccount({ name, email, phone, passwordHash, role, profilePicture = null }) {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
     const result = await client.query(
-      `INSERT INTO users (name, email, phone, password_hash, role)
-VALUES ($1, $2, $3, $4, $5)
+      `INSERT INTO users (name, email, phone, password_hash, role, profile_picture)
+VALUES ($1, $2, $3, $4, $5, $6)
 RETURNING ${PUBLIC_COLUMNS}`,
-      [name, email, phone, passwordHash, role],
+      [name, email, phone, passwordHash, role, profilePicture],
     );
     const user = result.rows[0];
     if (role === "employer") {
@@ -62,6 +64,22 @@ RETURNING ${PUBLIC_COLUMNS}`,
   } finally {
     client.release();
   }
+}
+
+export async function updateAccount(id, { name, email, phone }) {
+  const result = await pool.query(
+    `UPDATE users SET name = $1, email = $2, phone = $3 WHERE id = $4 RETURNING ${PUBLIC_COLUMNS}`,
+    [name, email, phone, id],
+  );
+  return result.rows[0];
+}
+
+export async function setProfilePicture(id, profilePicture) {
+  const result = await pool.query(
+    `UPDATE users SET profile_picture = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
+    [profilePicture, id],
+  );
+  return result.rows[0];
 }
 
 export async function createAdmin(name, email, passwordHash) {
